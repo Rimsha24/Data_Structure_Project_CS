@@ -1,51 +1,47 @@
-# 📚 Data Structures Student Projects Hub
+# Smart Parking Management System
 
-Welcome to the **Data Structures Repository**! This space is created for students to share, organize, and showcase their Data Structures implementations, assignments, and mini-projects.
+A console-based C++ project that manages five parking slots, places overflow vehicles in a waiting queue, and keeps a history of recent exits.
 
----
+## Features
 
-## 🎯 Purpose
-* Build a collaborative library of common Data Structures (Arrays, Linked Lists, Stacks, Queues, Trees, Graphs, Hash Tables, etc.).
-* Help students practice using Git and GitHub.
-* Provide clean, readable reference code for classmates.
+- Park a vehicle when a slot is available.
+- Add a vehicle to a FIFO waiting queue when the lot is full.
+- Assign the next waiting vehicle to a freed slot.
+- Display occupied slots and waiting vehicle numbers.
+- Show the most recent vehicle that exited.
+- Reject a duplicate vehicle number already parked or waiting.
 
----
+## Limits
 
-## 📂 Folder Structure
-Please organize your uploads into the relevant topic folder (or create one if it doesn't exist yet):
+- Parking capacity: 5 vehicles.
+- Waiting queue capacity: 20 vehicles.
+- Exit history capacity: 20 vehicle numbers.
+- Owner names are read as one word because the program uses `cin >> owner`.
+- Data stays in memory and resets when the program closes.
 
-```text
-├── Linked-Lists/
-├── Stacks-and-Queues/
-├── Trees/
-│   ├── BST/
-│   └── AVL-Trees/
-├── Graphs/
-├── Sorting-and-Searching/
-└── Mini-Projects/
+## Compile and run
+
+With GCC or MinGW:
+
+```bash
+g++ -std=c++11 -Wall -Wextra -pedantic main.cpp -o smart_parking
+./smart_parking
 ```
 
----
+With Microsoft Visual C++ Developer Command Prompt:
 
-## 🚀 How to Upload Your Project
+```bat
+cl /EHsc /std:c++14 main.cpp
+main.exe
+```
 
-1. **Navigate** to the appropriate topic folder above (e.g., `Trees/AVL-Trees/`).
-2. Click **Add file** → **Upload files** (or **Create new file**).
-3. **Name your file/folder clearly** using your name or project title:
-   * Example: `AVL_Insertion_AliKhan.cpp` or `LibraryManagement_BST_Sara/`
-4. **Include a brief README or top comments** in your code explaining:
-   * What your program does
-   * The programming language used
-   * How to run it
-5. Add a clear **Commit message** (e.g., `Added AVL Tree implementation in C++`) and click **Commit changes**.
+Choose `0` from the menu to exit.
 
----
+## Project files
 
-## ✅ Submission Guidelines
-* **Clean Code:** Make sure your code compiles/runs without errors before uploading.
-* **Comments:** Add simple comments explaining key functions (like insertion, deletion, or traversal).
-* **No Plagiarism:** Upload your own work or properly credit any references you used.
+- `main.cpp`: supplied C++ source code.
+- `Smart_Parking_Project_Report.pdf`: English project report with a source-code appendix.
 
----
+## Verification note
 
-Happy Coding! 💻✨
+The source was reviewed for its control flow and data structures. This workspace did not have a C++ compiler installed, so a compiled run could not be performed here. Use the commands above with a local C++ compiler.
