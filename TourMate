@@ -1,0 +1,407 @@
+#include <iostream>
+#include <string>
+#include <queue>
+#include <vector>
+using namespace std;
+
+string tourists[50];
+int tCount = 0;
+
+void addTourist() {
+    cout << "Enter name: ";
+    cin >> tourists[tCount];
+    tCount++;
+    cout << "Tourist added\n";
+}
+
+void showTourists() {
+    for (int i = 0; i < tCount; i++) {
+        cout << i + 1 << ". " << tourists[i] << endl;
+    }
+}
+
+void deleteTourist() {
+    string n;
+    cout << "Enter name to delete: ";
+    cin >> n;
+    for (int i = 0; i < tCount; i++) {
+        if (tourists[i] == n) {
+            for (int j = i; j < tCount - 1; j++) {
+                tourists[j] = tourists[j + 1];
+            }
+            tCount--;
+            cout << "Deleted\n";
+            return;
+        }
+    }
+    cout << "Not found\n";
+}
+
+void searchTourist() {
+    string n;
+    cout << "Enter name to search: ";
+    cin >> n;
+    for (int i = 0; i < tCount; i++) {
+        if (tourists[i] == n) {
+            cout << "Found at " << i + 1 << endl;
+            return;
+        }
+    }
+    cout << "Not found\n";
+}
+
+string hotels[5] = {"Shogran Inn", "Tourist Lodge", "Pearl Continental", "Neelum View", "Pine Park"};
+int prices[5] = {8000, 4000, 15000, 5000, 6000};
+
+void showHotels() {
+    for (int i = 0; i < 5; i++) {
+        cout << hotels[i] << " - " << prices[i] << endl;
+    }
+}
+
+void sortHotels() {
+    for (int i = 0; i < 5 - 1; i++) {
+        for (int j = 0; j < 5 - i - 1; j++) {
+            if (prices[j] > prices[j + 1]) {
+                int t = prices[j];
+                prices[j] = prices[j + 1];
+                prices[j + 1] = t;
+                string s = hotels[j];
+                hotels[j] = hotels[j + 1];
+                hotels[j + 1] = s;
+            }
+        }
+    }
+    cout << "Sorted by price\n";
+    showHotels();
+}
+
+void searchHotel() {
+    int p;
+    cout << "Enter price to search: ";
+    cin >> p;
+    int low = 0;
+    int high = 4;
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (prices[mid] == p) {
+            cout << "Found: " << hotels[mid] << endl;
+            return;
+        } else if (prices[mid] < p) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    cout << "Not found\n";
+}
+
+struct Node {
+    string day;
+    Node* next;
+};
+
+Node* head = NULL;
+
+void addDay() {
+    string d;
+    cout << "Enter day plan: ";
+    cin.ignore();
+    getline(cin, d);
+    Node* n = new Node();
+    n->day = d;
+    n->next = NULL;
+    if (head == NULL) {
+        head = n;
+    } else {
+        Node* temp = head;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = n;
+    }
+    cout << "Day added\n";
+}
+
+void showPlan() {
+    Node* temp = head;
+    while (temp != NULL) {
+        cout << temp->day << " -> ";
+        temp = temp->next;
+    }
+    cout << "End\n";
+}
+
+struct DNode {
+    string day;
+    DNode* next;
+    DNode* prev;
+};
+
+DNode* dHead = NULL;
+DNode* dTail = NULL;
+
+void addDNode() {
+    string d;
+    cout << "Enter day: ";
+    cin.ignore();
+    getline(cin, d);
+    DNode* n = new DNode();
+    n->day = d;
+    n->next = NULL;
+    n->prev = NULL;
+    if (dHead == NULL) {
+        dHead = n;
+        dTail = n;
+    } else {
+        dTail->next = n;
+        n->prev = dTail;
+        dTail = n;
+    }
+    cout << "Day added\n";
+}
+
+void showForward() {
+    DNode* temp = dHead;
+    while (temp != NULL) {
+        cout << temp->day << " -> ";
+        temp = temp->next;
+    }
+    cout << "End\n";
+}
+
+void showBackward() {
+    DNode* temp = dTail;
+    while (temp != NULL) {
+        cout << temp->day << " -> ";
+        temp = temp->prev;
+    }
+    cout << "End\n";
+}
+
+string stack1[50];
+int top = -1;
+
+void pushUndo(string a) {
+    top++;
+    stack1[top] = a;
+}
+
+void undo() {
+    if (top == -1) {
+        cout << "Nothing to undo\n";
+        return;
+    }
+    cout << "Undo: " << stack1[top] << endl;
+    top--;
+}
+
+string que[50];
+int front = 0;
+int rear = 0;
+
+void bookJeep() {
+    string n;
+    cout << "Enter name for booking: ";
+    cin >> n;
+    que[rear] = n;
+    rear++;
+    pushUndo(n);
+    cout << "Booking done\n";
+}
+
+void serve() {
+    if (front == rear) {
+        cout << "No booking\n";
+        return;
+    }
+    cout << "Now turn: " << que[front] << endl;
+    front++;
+}
+
+int cQue[5];
+int cFront = -1;
+int cRear = -1;
+
+void addJeep() {
+    int j;
+    cout << "Enter jeep number: ";
+    cin >> j;
+    if ((cRear + 1) % 5 == cFront) {
+        cout << "Full\n";
+        return;
+    }
+    if (cFront == -1) {
+        cFront = 0;
+        cRear = 0;
+    } else {
+        cRear = (cRear + 1) % 5;
+    }
+    cQue[cRear] = j;
+    cout << "Jeep added\n";
+}
+
+void nextJeep() {
+    if (cFront == -1) {
+        cout << "No jeep\n";
+        return;
+    }
+    cout << "Next jeep: " << cQue[cFront] << endl;
+    if (cFront == cRear) {
+        cFront = -1;
+        cRear = -1;
+    } else {
+        cFront = (cFront + 1) % 5;
+    }
+}
+
+vector<int> g[6];
+string cities[6] = {"Muzaffarabad", "Murree", "Shogran", "Sargan", "Neelum", "Naran"};
+
+void makeGraph() {
+    g[0].push_back(1);
+    g[0].push_back(2);
+    g[0].push_back(4);
+    g[1].push_back(0);
+    g[2].push_back(0);
+    g[4].push_back(0);
+    g[4].push_back(5);
+}
+
+void bfs() {
+    bool visited[6] = {false};
+    queue<int> q;
+    q.push(0);
+    visited[0] = true;
+    cout << "Route: ";
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        cout << cities[u] << " -> ";
+        for (int i = 0; i < g[u].size(); i++) {
+            int v = g[u][i];
+            if (visited[v] == false) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+    cout << "End\n";
+}
+
+bool visited2[6] = {false};
+
+void dfsHelp(int u) {
+    visited2[u] = true;
+    cout << cities[u] << " -> ";
+    for (int i = 0; i < g[u].size(); i++) {
+        int v = g[u][i];
+        if (visited2[v] == false) {
+            dfsHelp(v);
+        }
+    }
+}
+
+void dfs() {
+    for (int i = 0; i < 6; i++) visited2[i] = false;
+    cout << "Route: ";
+    dfsHelp(0);
+    cout << "End\n";
+}
+
+struct BNode {
+    int price;
+    string name;
+    BNode* left;
+    BNode* right;
+};
+
+BNode* root = NULL;
+
+BNode* insertBST(BNode* r, int p, string n) {
+    if (r == NULL) {
+        BNode* nn = new BNode();
+        nn->price = p;
+        nn->name = n;
+        nn->left = NULL;
+        nn->right = NULL;
+        return nn;
+    }
+    if (p < r->price) {
+        r->left = insertBST(r->left, p, n);
+    } else {
+        r->right = insertBST(r->right, p, n);
+    }
+    return r;
+}
+
+void showBST(BNode* r) {
+    if (r == NULL) {
+        return;
+    }
+    showBST(r->left);
+    cout << r->name << " - " << r->price << endl;
+    showBST(r->right);
+}
+
+int main() {
+    makeGraph();
+    root = insertBST(root, 8000, "Shogran Inn");
+    root = insertBST(root, 4000, "Tourist Lodge");
+    root = insertBST(root, 15000, "Pearl Continental");
+    root = insertBST(root, 5000, "Neelum View");
+    root = insertBST(root, 6000, "Pine Park");
+
+    int ch;
+    do {
+        cout << "\n--- TourMate ---\n";
+        cout << "1. Add Tourist\n";
+        cout << "2. Show Tourists\n";
+        cout << "3. Delete Tourist\n";
+        cout << "4. Search Tourist\n";
+        cout << "5. Show Hotels\n";
+        cout << "6. Sort Hotels\n";
+        cout << "7. Search Hotel by Price\n";
+        cout << "8. Show Hotels BST\n";
+        cout << "9. Add Day\n";
+        cout << "10. Show Plan\n";
+        cout << "11. Add Day Doubly\n";
+        cout << "12. Show Forward\n";
+        cout << "13. Show Backward\n";
+        cout << "14. Book Jeep\n";
+        cout << "15. Serve Booking\n";
+        cout << "16. Add Jeep Circular\n";
+        cout << "17. Next Jeep\n";
+        cout << "18. BFS Route\n";
+        cout << "19. DFS Route\n";
+        cout << "20. Undo\n";
+        cout << "0. Exit\n";
+        cout << "Enter choice: ";
+        cin >> ch;
+
+        if (ch == 1) addTourist();
+        else if (ch == 2) showTourists();
+        else if (ch == 3) deleteTourist();
+        else if (ch == 4) searchTourist();
+        else if (ch == 5) showHotels();
+        else if (ch == 6) sortHotels();
+        else if (ch == 7) searchHotel();
+        else if (ch == 8) showBST(root);
+        else if (ch == 9) addDay();
+        else if (ch == 10) showPlan();
+        else if (ch == 11) addDNode();
+        else if (ch == 12) showForward();
+        else if (ch == 13) showBackward();
+        else if (ch == 14) bookJeep();
+        else if (ch == 15) serve();
+        else if (ch == 16) addJeep();
+        else if (ch == 17) nextJeep();
+        else if (ch == 18) bfs();
+        else if (ch == 19) dfs();
+        else if (ch == 20) undo();
+
+    } while (ch != 0);
+
+    cout << "Thank you\n";
+    return 0;
+}
